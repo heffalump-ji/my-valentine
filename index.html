@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special Memory</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --main-pink: #ff85a1; --soft-pink: #ffe3e9; }
+        body { font-family: 'Mali', cursive; margin: 0; background-color: var(--soft-pink); color: #444; overflow-x: hidden; }
+        
+        /* --- Login Section --- */
+        #login-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--main-pink); display: flex; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 1000; transition: 0.5s;
+        }
+        input { padding: 12px; border-radius: 20px; border: none; margin: 10px; text-align: center; font-size: 1.1rem; }
+        button { padding: 10px 25px; border-radius: 20px; border: none; background: white; color: var(--main-pink); font-weight: bold; cursor: pointer; }
+
+        /* --- Timeline Section --- */
+        .content { display: none; padding: 20px; max-width: 800px; margin: auto; }
+        .timeline-item { background: white; padding: 20px; border-radius: 15px; margin: 30px 0; position: relative; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .timeline-item::after { content: '❤️'; position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); }
+
+        /* --- Gacha Section --- */
+        .gacha-box { background: white; padding: 40px; border-radius: 30px; text-align: center; border: 4px dashed var(--main-pink); margin-top: 50px; }
+        #reward-display { font-size: 1.5rem; height: 60px; margin: 20px 0; color: #d63384; font-weight: bold; }
+        .spin-btn { background: var(--main-pink); color: white; font-size: 1.3rem; padding: 15px 40px; border-radius: 50px; transition: 0.3s; }
+        .spin-btn:disabled { background: #ccc; }
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+        <h1 style="color: white;">🔒 Enter Password</h1>
+        <p style="color: white;">(คำใบ้: ชื่อเค้า ที่เทอชอบเรียก...)</p>
+        <input type="password" id="passwordInput" placeholder="รหัสผ่าน...">
+        <button onclick="checkPassword()">เข้าสู่หน้าความทรงจำ</button>
+    </div>
+
+    <div class="content" id="mainContent">
+        <header style="text-align: center; padding: 50px 0;">
+            <h1>The Timeline of Us 📖</h1>
+            <p>ทุกรูป ทุกเรื่องราว มันเป็นความประทับใจของเค้าจริงๆ ยังมีหลายอย่างที่อยากจะทำในชีวิตนี้ ขอให้เราได้อยู่ ได้ทำอะไรๆด้วยกันต่อไปนะอ้วน</p>
+        </header>
+
+        <section class="timeline">
+            <div class="timeline-item">
+                <h3>✨ ดอกไม้ช่อแรก</h3>
+                <p><img src="valentine1.JPG" alt="First Date" style="width:100%; border-radius: 10px; margin-top: 10px;"></p>
+                <p> ไม่รู้จะถูกใจมั้ย ... ความรู้สึกตอนนั้นเลย ไม่รู้ว่าชอบแบบไหน 55555</p>
+            </div>
+            <div class="timeline-item">
+                <h3>🎥ครั้งแรกที่ไปหา ตื่นเต้นไม่ลืมเลยไออ้วน</h3>
+                <p><img src="date1.JPG" alt="First Date" style="width:100%; border-radius: 10px; margin-top: 10px;"></p>
+            </div>
+            <div class="timeline-item">
+                <h3>✨ เที่ยวต่างประเทศครั้งแรก</h3>
+                <p><img src="vietnam.JPG" alt="First Date" style="width:100%; border-radius: 10px; margin-top: 10px;"></p>
+		<p>อะไรที่ไม่เคยทำ.....เค้าเคยถามเทอ ว่าเคยขึ้นเครื่องบินมั้ย...ละตอบว่ายังไม่เคยเลย..เค้าเลยอยากพากันไปเที่ยวโดยนั่งเครื่องสักครั้ง : )</p>
+            </div>
+            <div class="timeline-item">
+                <h3>🍰 ทริปล่าสุด</h3>
+                <p><img src="sh.jpg" alt="First Date" style="width:100%; border-radius: 10px; margin-top: 10px;"></p>
+                <p>ถือว่าเป็นทริป ที่ไปเที่ยว ตปท.จริงจังครั้งแรกๆ (เวียดนามไม่นับ วนอยู่ในเกาะ) กลัวพาเทอหลง แต่ก้ยังผ่านมาได้ ถึงแม้จะติดๆขัดๆมั่ง รอทริปต่อไปเลย!!</p>
+            </div>
+        </section>
+
+        <div class="gacha-box">
+            <h2>🎰 Valentine's Gacha 🎰</h2>
+            <p>สุ่มของรางวัลที่คุณจะได้รับจากช้าง :P</p>
+            <div id="reward-display">???</div>
+            <button class="spin-btn" id="spinBtn" onclick="spinGacha()">SPIN!</button>
+        </div>
+
+        <footer style="text-align: center; padding: 100px 0; color: var(--main-pink);">
+            <p>Made with ❤️ by heffalump</p>
+        </footer>
+    </div>
+
+    <script>
+        // ระบบ Password
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value;
+            if(pass === "heffalump") { // เปลี่ยนรหัสผ่านตรงนี้
+                document.getElementById('login-overlay').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-overlay').style.display = 'none';
+                    document.getElementById('mainContent').style.display = 'block';
+                }, 500);
+            } else {
+                alert("รหัสผ่านไม่ถูกต้องนะเจ้าอ้วน! ลองใหม่ซิ");
+            }
+        }
+
+        // ระบบ Gacha
+        const rewards = ["นวดหลัง 30 นาที 💆‍♀️", "พาไปกินโอมากาเสะ 🍣", "ตามใจ 1 วันเต็มๆ 👸", "บัตรเติมเกม/ช้อปปิ้ง 1000บาท 🛍️", "บัตรเติมเกม/ช้อป 2000", "เกาหลังให้เค้า 5555"];
+        let spinning = false;
+
+        function spinGacha() {
+            if(spinning) return;
+            spinning = true;
+            const btn = document.getElementById('spinBtn');
+            const display = document.getElementById('reward-display');
+            btn.disabled = true;
+
+            let counter = 0;
+            const interval = setInterval(() => {
+                display.innerText = rewards[Math.floor(Math.random() * rewards.length)];
+                counter++;
+                if(counter > 20) {
+                    clearInterval(interval);
+                    display.innerText = "✨ " + rewards[Math.floor(Math.random() * rewards.length)] + " ✨";
+                    spinning = false;
+                    btn.innerText = "สุ่มใหม่ (ถ้าไม่พอใจ ฮ่าๆ)";
+                    btn.disabled = false;
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
